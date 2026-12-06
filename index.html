@@ -4,78 +4,90 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vũ Trụ Addon</title>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme: light dark;
-  --bg:#f5f2ff; --surface:#ffffff; --ink:#1b1536; --mute:#5f5a7d; --line:#ddd6f5; --chip:#ebe6ff;
-  --violet:#7c4dff; --gold:#ffc83d; --gold-ink:#2a1d00; --void:#120c2e; --void2:#2b1a63;
-  --hf:'Bricolage Grotesque','Be Vietnam Pro',system-ui,sans-serif; --bf:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --bg:#f4f3ff; --surface:#ffffff; --ink:#14112e; --mute:#5b5780; --line:#e0ddf5; --chip:#ecebff;
+  --cta:#5b4bf0; --cta-hi:#6f60ff; --star:#ffd88a;
+  --hf:'Space Grotesk','Be Vietnam Pro',system-ui,sans-serif; --bf:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
   box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){--bg:#0d0922;--surface:#1a1340;--ink:#f1edff;--mute:#a9a2d0;--line:#32286a;--chip:#271e57}
+  :root:not([data-theme="light"]){--bg:#07061a;--surface:#100e2c;--ink:#eeeaff;--mute:#9d99c4;--line:#262250;--chip:#1b1844}
 }
-:root[data-theme="dark"]{--bg:#0d0922;--surface:#1a1340;--ink:#f1edff;--mute:#a9a2d0;--line:#32286a;--chip:#271e57}
+:root[data-theme="dark"]{--bg:#07061a;--surface:#100e2c;--ink:#eeeaff;--mute:#9d99c4;--line:#262250;--chip:#1b1844}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 var(--bf)}
-.hero{background:radial-gradient(900px 400px at 85% -10%,#7c4dff66,transparent 60%),linear-gradient(180deg,var(--void),var(--void2));color:#f1edff;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;opacity:.7;
-  background-image:radial-gradient(2px 2px at 12% 30%,#fff,transparent),radial-gradient(2px 2px at 30% 70%,#ffc83d,transparent),radial-gradient(3px 3px at 62% 25%,#fff,transparent),radial-gradient(2px 2px at 80% 60%,#fff,transparent),radial-gradient(2px 2px at 92% 20%,#c9b8ff,transparent),radial-gradient(2px 2px at 48% 85%,#c9b8ff,transparent)}
+.hero{position:relative;overflow:hidden;color:#eeeaff;
+  background:radial-gradient(700px 380px at 82% 8%,#4b3fd166,transparent 65%),radial-gradient(520px 300px at 8% 115%,#1b8fb42e,transparent 60%),#07061a}
+.hero::before{content:"";position:absolute;inset:0;opacity:.85;
+  background-image:radial-gradient(1.5px 1.5px at 8% 24%,#fff,transparent),radial-gradient(1px 1px at 18% 62%,#fff,transparent),radial-gradient(2px 2px at 31% 18%,#cfc8ff,transparent),radial-gradient(1px 1px at 41% 78%,#fff,transparent),radial-gradient(1.5px 1.5px at 55% 36%,#fff,transparent),radial-gradient(1px 1px at 63% 88%,#cfc8ff,transparent),radial-gradient(2px 2px at 72% 14%,#ffd88a,transparent),radial-gradient(1px 1px at 88% 70%,#fff,transparent),radial-gradient(1.5px 1.5px at 94% 42%,#fff,transparent),radial-gradient(1px 1px at 26% 40%,#fff,transparent)}
+.orbit{position:absolute;right:-60px;top:30px;width:400px;height:400px;pointer-events:none}
+.orbit .planet{position:absolute;inset:92px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#a79aff,#5444e0 45%,#15103f 82%);box-shadow:0 0 90px #6a5cff77,inset -14px -14px 40px #0008}
+.orbit .ring{position:absolute;inset:0;border-radius:50%;border:1px solid #ffffff30;animation:spin 48s linear infinite}
+.orbit .ring::after{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--star);box-shadow:0 0 14px var(--star)}
+@keyframes spin{to{transform:rotate(360deg)}}
 .in{max-width:1040px;margin:0 auto;padding:0 18px;position:relative}
-.brand{display:flex;align-items:center;gap:10px;padding-top:20px;font:800 17px var(--hf)}
-.cube{width:26px;height:26px;background:linear-gradient(135deg,#ffd966 0 50%,#e0a500 50%);box-shadow:inset -4px -4px 0 #0003,inset 4px 4px 0 #fff5}
-h1{font:800 clamp(34px,8vw,64px)/1.05 var(--hf);margin:42px 0 12px;letter-spacing:-.02em}
-.lead{max-width:34ch;color:#cfc6f5;font-size:17px;margin:0 0 28px}
-.search{display:flex;gap:10px;flex-wrap:wrap;padding-bottom:34px}
-.search input{flex:1 1 240px;min-width:0;border:1px solid #ffffff33;background:#ffffff14;color:#fff;border-radius:14px;padding:14px 16px;font:inherit;outline:none}
-.search input::placeholder{color:#b9b0e6}
-.search input:focus{border-color:var(--gold);background:#ffffff22}
-button,.btn{font:500 14px var(--bf);cursor:pointer;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:10px 16px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .15s,transform .15s}
-button:focus-visible,.btn:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.hero .search button{background:#ffffff14;color:#fff;border-color:#ffffff33}
-.hero .search button.on{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 18px}
-.chips button{border-radius:99px;padding:7px 14px}
-.chips button.on{background:var(--violet);border-color:var(--violet);color:#fff}
+.brand{display:flex;align-items:center;gap:10px;padding-top:22px;font:700 17px var(--hf)}
+.mark{position:relative;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#b4a9ff,#5444e0 60%,#15103f)}
+.mark::after{content:"";position:absolute;left:-5px;right:-5px;top:50%;height:1.5px;background:var(--star);transform:rotate(-24deg);opacity:.9}
+h1{font:700 clamp(32px,7vw,56px)/1.08 var(--hf);margin:56px 0 14px;letter-spacing:-.025em;max-width:16ch}
+.lead{max-width:36ch;color:#b9b4e0;font-size:17px;margin:0 0 30px}
+.search{display:flex;gap:10px;flex-wrap:wrap;padding-bottom:44px}
+.search input{flex:1 1 240px;min-width:0;max-width:420px;border:1px solid #ffffff2b;background:#ffffff12;color:#fff;border-radius:12px;padding:13px 16px;font:inherit;outline:none}
+.search input::placeholder{color:#b0aadb}
+.search input:focus{border-color:#9d8cff;background:#ffffff1c}
+button,.btn{font:500 14px var(--bf);cursor:pointer;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:10px 16px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:background .15s,border-color .15s}
+button:focus-visible,.btn:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #8f82ff;outline-offset:2px}
+.hero .search button{background:#ffffff12;color:#fff;border-color:#ffffff2b}
+.hero .search button.on{background:var(--cta);border-color:var(--cta)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 8px}
+.chips button{border-radius:99px;padding:7px 15px;background:transparent;color:var(--mute)}
+.chips button:hover{color:var(--ink)}
+.chips button.on{background:var(--cta);border-color:var(--cta);color:#fff}
+.sec{font:700 22px var(--hf);margin:18px 0 14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s}
+.card:hover{border-color:#7c6cff99}
 .card.big{grid-column:1/-1}
-@media(min-width:760px){.card.big{flex-direction:row}.card.big .thumb{width:55%;height:auto;min-height:260px}}
-.thumb{position:relative;height:170px;display:flex;align-items:center;justify-content:center;font-size:44px;background-size:cover;background-position:center}
+@media(min-width:760px){.card.big{flex-direction:row}.card.big .thumb{width:58%;flex:none}.card.big .body{padding:26px;justify-content:center}}
+.thumb{position:relative;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;font-size:44px;background-size:cover;background-position:center}
+.badge{position:absolute;top:12px;left:12px;background:var(--star);color:#2a1d00;font:700 12px var(--hf);padding:4px 11px;border-radius:99px}
 .body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
-.card h3{margin:0;font:800 22px/1.2 var(--hf)}
-.card.big h3{font-size:30px}
+.card h3{margin:0;font:700 20px/1.25 var(--hf)}
+.card.big h3{font-size:24px}
+@media(min-width:760px){.card.big h3{font-size:30px}}
 .card p{margin:0;color:var(--mute);flex:1}
 .meta{display:flex;flex-wrap:wrap;gap:6px}
-.pill{background:var(--chip);color:var(--ink);border-radius:99px;padding:3px 10px;font-size:12px}
+.pill{border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:2px 10px;font-size:12px}
 .row{display:flex;gap:8px;margin-top:4px}
-.dl{background:var(--gold);color:var(--gold-ink);border-color:var(--gold);font-weight:600;flex:1;padding:12px 16px}
-.dl:hover{background:#ffd666;transform:translateY(-1px)}
+.dl{background:var(--cta);color:#fff;border-color:var(--cta);font-weight:600;flex:1;padding:12px 16px}
+.dl:hover{background:var(--cta-hi);border-color:var(--cta-hi)}
 .off{opacity:.55;cursor:not-allowed;flex:1}
 .fav{width:46px;padding:0;font-size:18px}
-.badge{position:absolute;top:12px;left:12px;background:var(--gold);color:var(--gold-ink);font:800 12px var(--hf);letter-spacing:.06em;padding:4px 10px;border-radius:99px;box-shadow:0 2px 8px #0004}
-.sec{margin:8px 0 14px;font-size:22px}
-.fav.on{color:#e0245e}
-.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px 10px;border:1px dashed var(--line);border-radius:20px}
-h2{font:800 26px var(--hf);margin:48px 0 16px}
+.fav.on{color:#ff5c8a}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px 10px;border:1px dashed var(--line);border-radius:16px}
+h2{font:700 24px var(--hf);margin:56px 0 16px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px}
-.step b{display:flex;width:30px;height:30px;border-radius:9px;background:var(--violet);color:#fff;align-items:center;justify-content:center;font:800 15px var(--hf);margin-bottom:10px}
-.step h3{margin:0 0 4px;font-size:16px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.step b{display:flex;width:30px;height:30px;border-radius:50%;background:var(--chip);border:1px solid var(--line);color:var(--ink);align-items:center;justify-content:center;font:700 14px var(--hf);margin-bottom:10px}
+.step h3{margin:0 0 4px;font:700 16px var(--hf)}
 .step p{margin:0;color:var(--mute);font-size:14px}
-.help{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px}
+.help{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
 .help p{margin:0}
 .help .dl{flex:0 0 auto}
 footer{color:var(--mute);font-size:12px;text-align:center;padding:36px 18px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:700px){.orbit{right:-150px;top:-10px;width:320px;height:320px;opacity:.5}h1{margin-top:44px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.orbit .ring{animation:none}}
 </style>
 </head>
 <body>
 <header class="hero">
+  <div class="orbit" aria-hidden="true"><div class="planet"></div><div class="ring"></div></div>
   <div class="in">
-    <div class="brand"><span class="cube"></span>Vũ Trụ Addon</div>
+    <div class="brand"><span class="mark"></span>Vũ Trụ Addon</div>
     <h1>Addon Minecraft, tải về là chơi.</h1>
     <p class="lead">Không cần tài khoản. Chọn addon, bấm tải, mở bằng Minecraft.</p>
     <div class="search">
@@ -352,7 +364,7 @@ footer{color:var(--mute);font-size:12px;text-align:center;padding:36px 18px}
       var c=el('article','card'+(plain&&i===0?' big':''));
       var t=el('div','thumb',m.img?'':(m.icon||'⛏')); t.style.background=m.color||'#2b1a63';
       if(m.img && m.img.indexOf('data:image/')===0){ t.style.backgroundImage='url('+m.img+')'; t.style.backgroundSize='cover'; t.style.backgroundPosition='center'; t.setAttribute('role','img'); t.setAttribute('aria-label',m.name); }
-      if(plain && i<5) t.appendChild(el('span','badge','MỚI'));
+      if(plain && i<5) t.appendChild(el('span','badge','Mới'));
       c.appendChild(t);
       var b=el('div','body');
       b.appendChild(el('h3',null,m.name));
